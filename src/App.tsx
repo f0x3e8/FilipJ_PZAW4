@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { use, useState } from 'react';
 import './App.css';
 
 
@@ -11,6 +11,8 @@ function CharacterForm() {
     characterDesc: "",
     publicChar: true
   });
+
+  const [submittedCharacter, setSubmittedCharacter] = useState<any>(null);
 
   function handleChange(event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
     const {name, value} = event.target;
@@ -30,7 +32,7 @@ function CharacterForm() {
     console.log("Formularz został wysłany!");
     console.log(characterFormData);
 
-    CharacterDisplay(characterFormData);
+    setSubmittedCharacter(characterFormData);
   }
 
   function validateForm() {
@@ -51,6 +53,7 @@ function CharacterForm() {
   }
 
   return (
+    <>
     <form onSubmit={handleSubmit}>
       <label htmlFor="characterName">Character Name: </label>
       <input type="text" name="characterName" id="characterName" maxLength={20} 
@@ -80,14 +83,18 @@ function CharacterForm() {
       <textarea id="descriptionField" name="characterDesc" rows={5} maxLength={200} value={characterFormData.characterDesc} onChange={handleChange}/><br />
 
       <label htmlFor="public">Public Character: </label>
-      <input type="checkbox" name="public" id="public" defaultChecked checked={characterFormData.publicChar} onChange={handleChange}/><br />
+      <input type="checkbox" name="public" id="public" defaultChecked checked={characterFormData.publicChar}/><br />
 
       <button type="submit">Create Character</button>
-  </form>
-  )
-}
+    </form>
 
-function CharacterDisplay(characterFormData: any) {
+
+    {submittedCharacter && (
+      <CharacterDisplay characterFormData={submittedCharacter} />
+    )}
+    </>
+  )
+  function CharacterDisplay({characterFormData }: any) {
     return (
       <div>
         <h2>{characterFormData.characterName}</h2>
@@ -99,12 +106,12 @@ function CharacterDisplay(characterFormData: any) {
     </div>
     )
   }
+}
 
 function App() {
   return (
     <div>
        <CharacterForm />
-       <CharacterDisplay />
     </div>
   );
 }
